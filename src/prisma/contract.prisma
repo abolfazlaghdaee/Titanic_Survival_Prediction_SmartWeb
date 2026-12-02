@@ -1,0 +1,27 @@
+// use prisma-8
+
+// Data contract for the Titanic SurvivalReveal app.
+// Mirrors the app's User and Prediction models.
+
+model User {
+  id       Int          @id @default(autoincrement())
+  username String(storage: varchar, length: 100) @unique
+  password String(storage: varchar, length: 100)
+  email    String(storage: varchar, length: 100) @unique
+
+  predictions Prediction[]
+}
+
+model Prediction {
+  id               Int      @id @default(autoincrement())
+  userId           Int
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pclass           Int
+  sex              String
+  age              Int
+  embarked         String
+  predictionResult String(storage: varchar, length: 50)
+  timestamp        DateTime @default(now())
+
+  @@index([userId])
+}
