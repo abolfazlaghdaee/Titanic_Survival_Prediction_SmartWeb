@@ -8,3 +8,5 @@ app/__pycache__/
 app/model/__pycache__/
 mlops.mp4
 
+.prisma-composer/
+.alchemy/
